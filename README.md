@@ -163,3 +163,11 @@ stays the same, so nothing else needs to change.
 - Set `ALLOWED_HOSTS` to your actual domain.
 - Swap SQLite for Postgres (`DATABASES` in `settings.py`).
 - Run `python manage.py collectstatic`.
+
+## Future Scope
+- Rule-based FAQ chatbot for user assistance
+- Hour-of-day × day-of-week crime heatmap
+- Zone-change history tracking (alert when a city moves Yellow → Red)
+- Victim demographics dashboard
+- Police-deployment vs. crime-rate correlation analysis
+- PDF export of city crime reports
