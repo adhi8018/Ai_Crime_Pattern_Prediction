@@ -8,6 +8,8 @@ from django.conf import settings
 from django.core.management.base import BaseCommand
 
 from crimes.models import Crime
+from django.utils import timezone
+
 
 # IMPORTANT: this CSV mixes date formats across columns (verified by checking
 # which token in each column exceeds 12, i.e. can only be a day, not a month):
@@ -46,6 +48,10 @@ class Command(BaseCommand):
         # Parse each column with ITS OWN format — see COLUMN_DATE_FORMATS note above.
         for col, fmt in COLUMN_DATE_FORMATS.items():
             df[col] = pd.to_datetime(df[col], format=fmt, errors="coerce")
+
+        for col in COLUMN_DATE_FORMATS:
+            df[col] = df[col].apply(lambda d: timezone.make_aware(d) if pd.notna(d) else d)
+
 
         n_bad = df["Date of Occurrence"].isna().sum()
         if n_bad:
