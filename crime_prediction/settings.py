@@ -11,6 +11,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-change-this-key-before-deploying"
 DEBUG = True
 ALLOWED_HOSTS = ["*"]
+import os
+
+DEBUG = False
+ALLOWED_HOSTS = ["yourusername.pythonanywhere.com"]  # replace with your actual PythonAnywhere username
+
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "keep-your-dev-key-as-fallback-here")
 
 # ---------------------------------------------------------------
 # APPS
