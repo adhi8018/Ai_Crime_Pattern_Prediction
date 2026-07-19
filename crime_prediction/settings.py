@@ -14,7 +14,7 @@ ALLOWED_HOSTS = ["*"]
 import os
 
 DEBUG = False
-ALLOWED_HOSTS = ["Adhishri31.pythonanywhere.com"]  # replace with your actual PythonAnywhere username
+ALLOWED_HOSTS = ["Adhishri31.pythonanywhere.com", "127.0.0.1", "localhost"]  # replace with your actual PythonAnywhere username
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "keep-your-dev-key-as-fallback-here")
 
@@ -88,6 +88,7 @@ USE_TZ = True
 # ---------------------------------------------------------------
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
