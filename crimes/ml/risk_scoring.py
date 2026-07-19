@@ -15,6 +15,7 @@ instead of fixed thresholds because they give a meaningful *relative*
 ranking even when absolute crime counts are close across cities.
 """
 import pandas as pd
+from . import ml_models
 
 from .severity import get_severity
 from .city_coords import CITY_COORDS
@@ -58,20 +59,21 @@ def compute_city_profiles(df: pd.DataFrame) -> list[dict]:
         return []
 
     rows = []
+    monthly_by_city = {}  # collected once, reused by the pooled forecasting model below
+
     for city, city_df in df.groupby("city"):
+        coords = CITY_COORDS.get(city)
+        if coords is None:
+            continue
+
         total = len(city_df)
         avg_severity = city_df["severity"].mean()
         weapon_rate = city_df["weapon_used"].notna().mean() * 100
         unresolved_rate = (city_df["case_closed"] == "No").mean() * 100
 
         monthly = fc.monthly_series(df, city)
+        monthly_by_city[city] = monthly
         trend_pct = fc.trend_pct_change(monthly)
-        predicted_next = fc.predict_next_month(monthly)
-
-        coords = CITY_COORDS.get(city)
-        if coords is None:
-            # Skip cities we have no map coordinates for, rather than guessing.
-            continue
 
         rows.append({
             "city": city,
@@ -82,12 +84,18 @@ def compute_city_profiles(df: pd.DataFrame) -> list[dict]:
             "weapon_rate": round(weapon_rate, 2),
             "unresolved_rate": round(unresolved_rate, 2),
             "trend_pct_raw": trend_pct,
-            "predicted_next_month_crimes": round(predicted_next, 1),
         })
 
     result_df = pd.DataFrame(rows)
     if result_df.empty:
         return []
+
+    # ML forecast: ONE RandomForestRegressor trained on lag-features
+    # pooled across every city, instead of a per-city straight-line fit.
+    predictions, _model, _feature_cols = ml_models.train_and_forecast(monthly_by_city)
+    result_df["predicted_next_month_crimes"] = result_df["city"].map(
+        lambda c: round(predictions.get(c, 0.0), 1)
+    )
 
     # Normalize the components that need cross-city comparison
     result_df["volume_score"] = _minmax(result_df["total_crimes"])
@@ -105,9 +113,13 @@ def compute_city_profiles(df: pd.DataFrame) -> list[dict]:
         + WEIGHTS["trend_score"] * result_df["trend_score"]
     )
 
-    # Tertile-based zone classification
-    result_df["zone"] = pd.qcut(
-        result_df["risk_score"], q=3, labels=["Green", "Yellow", "Red"]
-    )
+    # ML zone classification: KMeans clustering on the normalized risk
+    # components, relabeled by mean risk_score so clusters always map
+    # to Green (lowest) / Yellow (mid) / Red (highest) consistently.
+    cluster_features = [
+        "volume_score", "severity_score", "weapon_rate_norm",
+        "unresolved_rate_norm", "trend_score",
+    ]
+    result_df["zone"] = ml_models.cluster_zones(result_df, cluster_features)
 
     return result_df.to_dict(orient="records")

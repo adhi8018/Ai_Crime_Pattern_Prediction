@@ -13,7 +13,7 @@ DEBUG = True
 ALLOWED_HOSTS = ["*"]
 import os
 
-DEBUG = False
+# DEBUG = False
 ALLOWED_HOSTS = ["Adhishri31.pythonanywhere.com", "127.0.0.1", "localhost"]  # replace with your actual PythonAnywhere username
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "keep-your-dev-key-as-fallback-here")
