@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Welcome, {{ user.username }}</h1>
+
+  <h3>City zones</h3>
+  <ul>
+    {% for z in zones %}<li>{{ z.city }} — {{ z.zone }}</li>{% endfor %}
+  </ul>
+
+  <h3>Your submitted reports</h3>
+  <ul>
+    {% for r in my_reports %}<li>{{ r.crime_description }} — {{ r.city }} — status: {{ r.status }}</li>{% empty %}<li>No reports yet.</li>{% endfor %}
+  </ul>
+{% endblock %}

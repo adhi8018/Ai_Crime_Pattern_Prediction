@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sign up</title>
+  <style>
+    body { margin:0; font-family: sans-serif; background:#0F1417; color:#E8EDF0;
+           min-height:100vh; display:flex; align-items:center; justify-content:center; }
+    .card { background:#171D21; border:1px solid #2A343B; border-radius:10px;
+            padding:36px 32px; width:340px; }
+    .card h2 { margin-top:0; text-align:center; }
+    .card input {
+      width:100%; padding:10px; margin-top:6px; background:#1D2428;
+      border:1px solid #2A343B; border-radius:6px; color:#E8EDF0; font-size:14px;
+    }
+    .card ul { font-size:11px; color:#8A97A0; padding-left:18px; }
+    .card button {
+      width:100%; padding:10px; margin-top:16px; background:#F5A524; border:none;
+      border-radius:6px; color:#0F1417; font-weight:bold; cursor:pointer; font-size:14px;
+    }
+    .card .footer-link { text-align:center; margin-top:16px; font-size:13px; }
+    .card .footer-link a { color:#F5A524; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🛡 Create account</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Sign up</button>
+    </form>
+    <div class="footer-link">Already have an account? <a href="{% url 'login' %}">Log in</a></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+{% load static%}
+{% block content %}
+  <div style="text-align:center; padding:60px 20px;">
+    <h1>AI-Powered Crime Pattern Prediction</h1>
+    <p style="color:#8A97A0; max-width:600px; margin:16px auto;">
+      Live red/yellow/green danger zone mapping across Indian cities, built from
+      historical crime data — with community reporting reviewed by police.
+    </p>
+  </div>
+  <div style="display:flex; overflow-x:auto; gap:16px; padding:0 40px;">
+    <marquee scrollamount="25" >
+    <img src="{% static 'images/images_1.jpg' %}" alt="Police patrol" style="height:220px; width:300px; object-fit:cover; border-radius:8px; margin:25px;">
+    <img src="{% static 'images/images_2.jpg' %}" alt="Police patrol" style="height:220px; width:300px; object-fit:cover; border-radius:8px; margin:25px;">
+    <img src="{% static 'images/images_3.jpg' %}" alt="Police patrol" style="height:220px; width:300px; object-fit:cover; border-radius:8px; margin:25px;">
+    <img src="{% static 'images/images_4.jpg' %}" alt="Police patrol" style="height:220px; width:300px; object-fit:cover; border-radius:8px; margin:25px;">
+    <img src="{% static 'images/images_5.jpg' %}" alt="Police patrol" style="height:220px; width:300px; object-fit:cover; border-radius:8px; margin:25px;">
+    <img src="{% static 'images/images_6.jpg' %}" alt="Police patrol" style="height:220px; width:300px; object-fit:cover; border-radius:8px; margin:25px;">
+    <img src="{% static 'images/images_1.jpg' %}" alt="Police patrol" style="height:220px; width:300px; object-fit:cover; border-radius:8px; margin:25px;">
+    <img src="{% static 'images/images_2.jpg' %}" alt="Police patrol" style="height:220px; width:300px; object-fit:cover; border-radius:8px; margin:25px;">
+    <img src="{% static 'images/images_3.jpg' %}" alt="Police patrol" style="height:220px; width:300px; object-fit:cover; border-radius:8px; margin:25px;">
+    <img src="{% static 'images/images_4.jpg' %}" alt="Police patrol" style="height:220px; width:300px; object-fit:cover; border-radius:8px; margin:25px;">
+    <img src="{% static 'images/images_5.jpg' %}" alt="Police patrol" style="height:220px; width:300px; object-fit:cover; border-radius:8px; margin:25px;">
+    <img src="{% static 'images/images_6.jpg' %}" alt="Police patrol" style="height:220px; width:300px; object-fit:cover; border-radius:8px; margin:25px;">
+    </marquee>
+  </div>
+{% endblock %}

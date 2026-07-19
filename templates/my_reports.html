@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>My Submitted Reports</h2>
+  <table border="1" cellpadding="8">
+    <tr><th>City</th><th>Description</th><th>Date reported</th><th>Status</th></tr>
+    {% for r in reports %}
+    <tr>
+      <td>{{ r.city }}</td>
+      <td>{{ r.crime_description }}</td>
+      <td>{{ r.date_reported }}</td>
+      <td style="color: {% if r.status == 'approved' %}#3DD68C{% elif r.status == 'pending' %}#F5A524{% else %}#E5484D{% endif %};">{{ r.status|upper }}</td>
+    </tr>
+    {% empty %}<tr><td colspan="4">No reports yet.</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}

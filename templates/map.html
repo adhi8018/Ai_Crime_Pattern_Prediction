@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Crime Pattern Prediction — Live Zone Map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="case-tab">FILE №2020-2023 / IND</div>
+  <h1>Crime Pattern Prediction <span>— Live Zone Map</span></h1>
+  <button id="recomputeBtn" class="btn-ghost">↻ Recompute risk</button>
+</header>
+
+<main class="layout">
+
+  <section class="map-pane">
+    <div id="map"></div>
+    <div class="legend">
+      <div><span class="dot red"></span>Red — high risk</div>
+      <div><span class="dot yellow"></span>Yellow — moderate</div>
+      <div><span class="dot green"></span>Green — low risk</div>
+    </div>
+  </section>
+
+  <aside class="side-pane">
+    <div class="side-header">
+      <h2 id="sideTitle">Select a city</h2>
+      <span id="sideZone" class="zone-badge"></span>
+    </div>
+
+    <div id="emptyState" class="empty-state">
+      Click any marker on the map to open its case file — crime-type
+      breakdown, monthly trend, and next-month forecast.
+    </div>
+
+    <div id="cityDetail" class="city-detail" hidden>
+      <div class="stat-row">
+        <div class="stat"><span class="stat-label">Total crimes</span><span id="statTotal" class="stat-value">—</span></div>
+        <div class="stat"><span class="stat-label">Risk score</span><span id="statRisk" class="stat-value">—</span></div>
+        <div class="stat"><span class="stat-label">Case closed</span><span id="statClosed" class="stat-value">—</span></div>
+        <div class="stat"><span class="stat-label">Next-month forecast</span><span id="statForecast" class="stat-value">—</span></div>
+      </div>
+
+      <h3>Crime type breakdown</h3>
+      <canvas id="breakdownChart" height="180"></canvas>
+
+      <h3>Monthly trend</h3>
+      <canvas id="trendChart" height="140"></canvas>
+    </div>
+  </aside>
+
+</main>
+
+<script src="{% static 'js/map.js' %}"></script>
+</body>
+</html>

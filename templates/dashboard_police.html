@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ role|title }} Dashboard — {{ user.username }}</h1>
+
+  <h3>Pending crime reports ({{ pending|length }})</h3>
+  <table border="1" cellpadding="8">
+    <tr><th>City</th><th>Description</th><th>Submitted by</th><th>Action</th></tr>
+    {% for c in pending %}
+    <tr>
+      <td>{{ c.city }}</td>
+      <td>{{ c.crime_description }}</td>
+      <td>{{ c.submitted_by }}</td>
+      <td>
+        <form method="post" action="{% url 'approve_crime' c.id %}" style="display:inline;">{% csrf_token %}<button>Approve</button></form>
+        <form method="post" action="{% url 'reject_crime' c.id %}" style="display:inline;">{% csrf_token %}<button>Reject</button></form>
+      </td>
+    </tr>
+    {% empty %}<tr><td colspan="4">No pending reports.</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}

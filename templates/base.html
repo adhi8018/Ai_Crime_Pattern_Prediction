@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{% block title %}Crime Pattern Prediction{% endblock %}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: sans-serif; background:#0F1417; color:#E8EDF0; min-height:100vh; }
+    .navbar { display:flex; justify-content:space-between; align-items:center; padding:16px 32px; border-bottom:1px solid #2A343B; background:#171D21; }
+    .navbar .brand { font-weight:bold; color:#E8EDF0; text-decoration:none; }
+    .navbar .links a, .navbar .links button {
+      color:#F5A524; text-decoration:none; margin-left:16px; border:1px solid #F5A524;
+      padding:6px 14px; border-radius:4px; background:none; cursor:pointer; font-size:14px;
+    }
+    .content { padding:32px; }
+    table { border-collapse: collapse; }
+    th, td { border-color:#2A343B; }
+  </style>
+</head>
+<body>
+
+<div class="navbar">
+  <a class="brand" href="{% if user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'landing' %}{% endif %}">🛡 CrimeWatch AI</a>
+  <div class="links">
+    {% if user.is_authenticated %}
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <a href="{% url 'map' %}">Map</a>
+      {% if user.profile.role == 'public' %}
+        <a href="{% url 'submit_crime' %}">Report a crime</a>
+        <a href="{% url 'my_reports' %}">My reports</a>
+      {% else %}
+        <a href="{% url 'dashboard' %}">Approval queue</a>
+      {% endif %}
+      <form method="post" action="{% url 'logout' %}" style="display:inline;">
+        {% csrf_token %}<button type="submit">Log out</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}">Login</a>
+      <a href="{% url 'signup' %}">Sign up</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="content">
+  {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

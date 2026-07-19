@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="display:flex; justify-content:center;">
+  <div style="background:#171D21; border:1px solid #2A343B; border-radius:10px; padding:32px; width:420px;">
+    <h2 style="margin-top:0;">📝 Report a Crime</h2>
+    <form method="post">
+      {% csrf_token %}
+      <label style="font-size:13px; color:#8A97A0;">Date reported (YYYY-MM-DD HH:MM)</label>
+      <input name="date_reported" required style="width:100%; padding:10px; margin:6px 0 14px; background:#1D2428; border:1px solid #2A343B; border-radius:6px; color:#E8EDF0;">
+
+      <label style="font-size:13px; color:#8A97A0;">Date of occurrence (YYYY-MM-DD HH:MM)</label>
+      <input name="date_of_occurrence" required style="width:100%; padding:10px; margin:6px 0 14px; background:#1D2428; border:1px solid #2A343B; border-radius:6px; color:#E8EDF0;">
+
+      <label style="font-size:13px; color:#8A97A0;">City</label>
+      <input name="city" required style="width:100%; padding:10px; margin:6px 0 14px; background:#1D2428; border:1px solid #2A343B; border-radius:6px; color:#E8EDF0;">
+
+      <label style="font-size:13px; color:#8A97A0;">Description</label>
+      <input name="crime_description" required style="width:100%; padding:10px; margin:6px 0 14px; background:#1D2428; border:1px solid #2A343B; border-radius:6px; color:#E8EDF0;">
+
+      <label style="font-size:13px; color:#8A97A0;">Victim age</label>
+      <input name="victim_age" type="number" style="width:100%; padding:10px; margin:6px 0 14px; background:#1D2428; border:1px solid #2A343B; border-radius:6px; color:#E8EDF0;">
+
+      <label style="font-size:13px; color:#8A97A0;">Victim gender</label>
+      <input name="victim_gender" style="width:100%; padding:10px; margin:6px 0 18px; background:#1D2428; border:1px solid #2A343B; border-radius:6px; color:#E8EDF0;">
+
+      <button type="submit" style="width:100%; padding:11px; background:#F5A524; border:none; border-radius:6px; color:#0F1417; font-weight:bold; cursor:pointer;">Submit for review</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
