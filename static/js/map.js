@@ -2,9 +2,10 @@ const ZONE_COLORS = { Red: "#E5484D", Yellow: "#F5A524", Green: "#3DD68C" };
 
 const map = L.map("map", { zoomControl: true }).setView([22.5, 79.5], 5);
 
-L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-  attribution: "&copy; OpenStreetMap &copy; CARTO",
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: "&copy; OpenStreetMap contributors",
   maxZoom: 18,
+  referrerPolicy: "strict-origin-when-cross-origin",
 }).addTo(map);
 
 let breakdownChart = null;
